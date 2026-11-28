@@ -469,6 +469,51 @@ dialog > button {
     margin: 0.5rem 0;
 }
 
+/*********** DISCOVER ***********/
+
+#places {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0;
+}
+
+#places > .card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+#places p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.5rem 0;
+}
+
+#places address {
+    font-style: normal;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+}
+
+#places button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#places button:hover,
+#places button:focus-visible {
+    background-color: var(--accent-color);
+}
+
 /*********** MEMBERSHIP CROWN ***********/
 
 .copper {

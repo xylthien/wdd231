@@ -66,6 +66,10 @@
     .submission-date {
         grid-column: 1 / -1;
     }
+
+    #places {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media only screen and (min-width: 60rem) {
@@ -80,6 +84,10 @@
 
     .social-links {
         justify-content: flex-start;
+    }
+
+    #places {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
