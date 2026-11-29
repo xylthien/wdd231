@@ -66,10 +66,6 @@
     .submission-date {
         grid-column: 1 / -1;
     }
-
-    #places {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media only screen and (min-width: 60rem) {
@@ -85,9 +81,35 @@
     .social-links {
         justify-content: flex-start;
     }
+}
 
+@media only screen and (min-width: 641px) {
+    
     #places {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
+    }
+    
+    #places > .card {
+        grid-template-areas: 
+        "title title"
+        "image description"
+        "image address"
+        "button button";
+        gap: 1rem;
+    }
+
+    #places img {
+        transition: transform 0.3s ease;
+    }
+
+    #places img:hover {
+        transform: scale(1.05);
+    }
+}
+
+@media only screen and (min-width: 1025px) {
+    #places {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 

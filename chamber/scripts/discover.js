@@ -1,11 +1,29 @@
 import placesData from "../data/places.mjs";
 
-console.log(placesData); // Temporary I know, will delete later :)
+const visitMessage = document.querySelector("#visit-message");
+const now = Date.now();
+const lastVisit = localStorage.getItem("lastVisit");
+
+if (!lastVisit) {
+    visitMessage.textContent = "Welcome! Let us know if you have any questions about the area.";
+} else {
+    const daysBetween = Math.floor((now-Number(lastVisit)) / (1000 * 60 * 60 * 24));
+
+    if (daysBetween < 1) {
+        visitMessage.textContent = "Welcome back! You visited recently. We hope you're enjoying your exploration!";
+
+    } else if (daysBetween === 1) {
+        visitMessage.textContent = "Welcome back! It's been 1 day since your last visit.";
+    } else {
+        visitMessage.textContent = `Welcome back! it's been ${daysBetween} days since your last visit.`;
+    }
+}
+
+localStorage.setItem("lastVisit", now);
 
 const places = document.querySelector("#places");
 
 placesData.forEach((place) => {
-    console.log(place.name);
     const card = document.createElement("div");
     card.classList.add("card");
 
@@ -14,7 +32,8 @@ placesData.forEach((place) => {
 
     const image = document.createElement("img");
     image.src = place.image;
-    image.alt = `${place.name}`;
+    image.alt = place.alt;
+    image.loading = "lazy";
 
     const address = document.createElement("address");
     address.textContent = place.address;
