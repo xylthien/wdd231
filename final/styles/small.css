@@ -90,3 +90,83 @@ header span {
     color: var(--primary-color);
     font-weight: 700;
 }
+
+/*********** QUICK LINK CARDS ***********/
+
+.card-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.quick-link-card {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    grid-template-areas: 
+        "icon title"
+        "icon description";
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1rem;
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.quick-link-card img {
+    grid-area: icon;
+    width: 64px;
+    width: 64px;
+    object-fit: contain;
+}
+
+.quick-link-card h3 {
+    grid-area: title;
+}
+
+.quick-link-card p {
+    grid-area: description;
+}
+
+/*********** FOOTER ***********/
+
+footer {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.footer-navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    list-style: none;
+    margin-bottom: 1.25rem;
+}
+
+.footer-navigation a {
+    color: var(--background-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-navigation a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+footer p {
+    margin-top: 0.75rem;
+}
+
+footer .attribution {
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+footer .attribution a {
+    color: var(--background-color);
+}

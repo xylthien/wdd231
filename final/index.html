@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="styles/larger.css">
 
     <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/date.js" defer></script>
 
     <meta name="description" content="">
     <meta name="author" content="Devin Hale">
@@ -22,7 +23,7 @@
 
         <nav id="nav-bar" class="navigation">
             <ul>
-                <li class="current"><a href="#" aria-current="page">Home</a></li>
+                <li class="current"><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="classes.html">Classes</a></li>
                 <li><a href="spells.html">Spells</a></li>
                 <li><a href="resources.html">Resources</a></li>
@@ -30,24 +31,115 @@
         </nav>
     </header>
     <main>
+        <h1>Welcome to the Adventurer's Archive</h1>
+        <p>Your resource for exploring the 2024 Dungeons and Dragons ruleset. Discover classes, subclasses, spells, and other tools to help you prepare for your next adventure.
+        </p>
 
+        <section>
+            <h2>What Are You Looking For?</h2>
+            <form>
+                <label for="site-search">Search the Archive</label>
+                <input type="search" name="search" id="site-search" placeholder="Try a class or spell...">
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section class="quick-links">
+            <h2>Explore the Archive</h2>
+            <div class="card-container">
+                <a href="classes.html" class="quick-link-card">
+                    <img src="images/index/class-icon.svg" alt="">
+                    <h3>Classes and Subclasses</h3>
+                    <p>Discover character classes and explore their subclasses.</p>
+                </a>
+                <a href="spells.html" class="quick-link-card">
+                    <img src="images/index/spells-icon.svg" alt="">
+                    <h3>Spell Compendium</h3>
+                    <p>Explore spells, their properties, and their effects.</p>
+                </a>
+                <a href="resources.html" class="quick-link-card">
+                    <img src="images/index/resources-icon.svg" alt="">
+                    <h3>Adventuring Resources</h3>
+                    <p>Find useful information and tools for your adventures.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="featured-content">
+            <h2>Your Adventure Awaits</h2>
+            <div id="featured-container">
+                
+            </div>
+        </section>
     </main>
     <footer>
-        <p class="attribution">
-            Spell Book icon by
-            <a href="https://game-icons.net/1x1/delapouite/spell-book.html"
-            target="_blank"
-            rel="noopener noreferrer">Delapouite</a>
-            from
-            <a href="https://game-icons.net/"
-            target="_blank"
-            rel="noopener noreferrer">Game-icons.net</a>,
-            licensed under
-            <a href="https://creativecommons.org/licenses/by/3.0/"
-            target="_blank"
-            rel="noopener noreferrer">CC BY 3.0</a>.
-            Modified (colors).
-        </p>
+        <nav id="footer-nav-bar" class="footer-navigation" aria-label="Footer navigation">
+            <ul>
+                <li class="current"><a href="#" aria-current="page">Home</a></li>
+                <li><a href="classes.html">Classes</a></li>
+                <li><a href="spells.html">Spells</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </nav>
+        <p>&copy; <span id="copyright-year"></span> The Adventurer's Archive</p>
+        
+        <details class="attribution">
+            <summary>Icon Attributions</summary>
+            <p>
+                The Adventurer's Archive icon by
+                <a href="https://game-icons.net/1x1/delapouite/spell-book.html"
+                target="_blank"
+                rel="noopener noreferrer">Delapouite</a>
+                from
+                <a href="https://game-icons.net/"
+                target="_blank"
+                rel="noopener noreferrer">Game-icons.net</a>,
+                licensed under
+                <a href="https://creativecommons.org/licenses/by/3.0/"
+                target="_blank"
+                rel="noopener noreferrer">CC BY 3.0</a>.
+                Modified (colors).
+            </p>
+            <p>
+                Class icon by
+                <a href="https://game-icons.net/1x1/lorc/crossed-swords.html" target="_blank" rel="noopener noreferrer">Lorc</a>,
+                from
+                <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer">Game-icons.net</a>,
+                licensed under
+                <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>.
+                Modified (colors).
+            </p>
+            <p>
+                Spell Book icon by
+                <a href="https://game-icons.net/1x1/delapouite/secret-book.html"
+                target="_blank"
+                rel="noopener noreferrer">Delapouite</a>
+                from
+                <a href="https://game-icons.net/"
+                target="_blank"
+                rel="noopener noreferrer">Game-icons.net</a>,
+                licensed under
+                <a href="https://creativecommons.org/licenses/by/3.0/"
+                target="_blank"
+                rel="noopener noreferrer">CC BY 3.0</a>.
+                Modified (colors).
+            </p>
+            <p>
+                Spell Book icon by
+                <a href="https://game-icons.net/1x1/lorc/compass.html"
+                target="_blank"
+                rel="noopener noreferrer">Lorc</a>
+                from
+                <a href="https://game-icons.net/"
+                target="_blank"
+                rel="noopener noreferrer">Game-icons.net</a>,
+                licensed under
+                <a href="https://creativecommons.org/licenses/by/3.0/"
+                target="_blank"
+                rel="noopener noreferrer">CC BY 3.0</a>.
+                Modified (colors).
+            </p>
+        </details>
     </footer>
     
 </body>
