@@ -31,7 +31,41 @@
         </nav>
     </header>
     <main>
+        <h1>Spell Compendium</h1>
+        <p>Explore the spells of the 2024 Dungeons and Dragons ruleset. Search for spells, filter by class and level, and discover the magic available to your characters.</p>
 
+        <section class="spell-search">
+            <h2>Find a Spell</h2>
+            <form id="spell-search-form">
+                <label for="spell-search-input">Search Spells</label>
+                <input 
+                    type="search"
+                    id="spell-search-input"
+                    name="search"
+                    placeholder="Enter a spell name...">
+                    <button type="button">Search</button>
+            </form>
+        </section>
+
+        <section class="spell-filter-section">
+            <details class="spell-filters">
+                <summary>Filter Spells</summary>
+                <div class="filter-container"></div>
+            </details>
+        </section>
+
+        <section class="spell-results">
+            <h2>Available Spells</h2>
+            <div id="spell-container"></div>
+        </section>
+
+        <dialog id="spell-details-dialog">
+            <div class="dialog-header">
+                <h2 id="dialog-spell-name"></h2>
+                <button id="close-dialog" type="button" aria-label="Close spell details">&times;</button>
+            </div>
+            <div id="dialog-spell-content"></div>
+        </dialog>
     </main>
     <footer>
         <nav id="footer-nav-bar" class="footer-navigation" aria-label="Footer navigation">

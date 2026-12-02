@@ -117,7 +117,7 @@ header span {
 .quick-link-card img {
     grid-area: icon;
     width: 64px;
-    width: 64px;
+    height: 64px;
     object-fit: contain;
 }
 
