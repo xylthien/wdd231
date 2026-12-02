@@ -1,0 +1,92 @@
+/* Basic reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Color Palette */
+:root {
+    --primary-color: #263D35; /* Header, Navigation, and Headings */
+    --background-color: #F4EFE5; /* Main background */
+    --surface-color: #E8D5B5; /* Sections, Cards, and Other surfaces */
+    --secondary-color: #B08D57; /* Decorative accents and Highlights */
+    --text-color: #2B2118; /* Body text */
+}
+/*********** HEADER ***********/
+
+header {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+}
+
+header img {
+    width: 44px;
+    height: 44px;
+}
+
+header span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.hamburger {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--background-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.hamburger::before {
+    content: "☰";
+}
+
+.hamburger.show::before {
+    content: "X";
+}
+
+/*********** NAVIGATION ***********/
+
+.navigation {
+    display: none;
+    background-color: var(--primary-color);
+    grid-column: 1 / -1;
+}
+
+.navigation.show {
+    display: block;
+}
+
+.navigation ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navigation a {
+    display: block;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    color: var(--background-color);
+    font-weight: 500;
+}
+
+.navigation a:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.navigation li.current a {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+}
