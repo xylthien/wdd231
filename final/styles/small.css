@@ -1,11 +1,5 @@
-/* Basic reset */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+/*********** COLOR PALETTE ***********/
 
-/* Color Palette */
 :root {
     --primary-color: #263D35; /* Header, Navigation, and Headings */
     --background-color: #F4EFE5; /* Main background */
@@ -13,6 +7,61 @@
     --secondary-color: #B08D57; /* Decorative accents and Highlights */
     --text-color: #2B2118; /* Body text */
 }
+
+/*********** UNIVERSAL ***********/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Lora", Georgia, serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+main section {
+    margin-bottom: 2rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Cinzel", serif;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin: 1.75rem 0 0.75rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin-top: 1rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+    margin-top: 0.75rem;
+}
+
 /*********** HEADER ***********/
 
 header {
@@ -91,6 +140,71 @@ header span {
     font-weight: 700;
 }
 
+/*********** ADVENTURE JOURNAL ***********/
+
+#adventure-journal {
+    background-color: var(--surface-color);
+    padding: 1rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#adventure-journal  fieldset > div {
+    margin-bottom: 1rem;
+}
+
+#adventure-journal fieldset {
+    padding: 1rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 4px;
+}
+
+#adventure-journal fieldset > div > label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+#adventure-journal input,
+#adventure-journal select,
+#adventure-journal textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 4px;
+}
+
+#adventure-journal input,
+#adventure-journal select {
+    min-height: 44px;
+}
+
+#adventure-journal textarea {
+    min-height: 100px;
+}
+
+#adventure-journal button[type="submit"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#adventure-journal button[type="submit"]:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
 /*********** QUICK LINK CARDS ***********/
 
 .card-container {
@@ -123,6 +237,7 @@ header span {
 
 .quick-link-card h3 {
     grid-area: title;
+    margin: 0;
 }
 
 .quick-link-card p {
