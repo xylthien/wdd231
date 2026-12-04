@@ -5,6 +5,9 @@ const startingEquipmentContainer = document.querySelector("#starting-equipment-c
 const subclassContainer = document.querySelector("#subclass-container");
 const progressionContainer = document.querySelector("#progression-container");
 
+let currentClassLevels = [];
+let selectedSubclass = null;
+
 async function getClasses() {
     try {
         const response = await fetch("https://www.dnd5eapi.co/api/2024/classes");
@@ -57,6 +60,7 @@ async function displayClassDetails(classData) {
     basicsContainer.innerHTML = "";
     startingEquipmentContainer.innerHTML = "";
     progressionContainer.innerHTML = "";
+    selectedSubclass = null;
     const basicsList = document.createElement("dl");
     basicsContainer.append(basicsList);
     classDetails.hidden = false;
@@ -72,9 +76,9 @@ async function displayClassDetails(classData) {
 
     const progressionData = await getClassProgression(classData.class_levels);
 
-    const levelsWithFeatures = await getAllClassFeatures(progressionData);
+    currentClassLevels = await getAllClassFeatures(progressionData);
 
-    displayProgression(levelsWithFeatures);
+    displayProgression(currentClassLevels);
 }
 
 function createHitDie(classData) {
@@ -175,6 +179,8 @@ async function getSubclassDetails(subclassUrl) {
             throw new Error(`Failed to fetch ${subclassUrl} subclass API`);
         }
         const data = await response.json();
+        selectedSubclass = data;
+        displayProgression(currentClassLevels);
         console.log(data.features);
     } catch (error) {
         console.error("Error fetching subclass: ", error);
@@ -227,6 +233,10 @@ function displayProgression(levelsWithFeatures) {
 
     levelsWithFeatures.forEach(level => {
         const levelSection = document.createElement("section");
+        const subclassFeatures = (selectedSubclass?.features || []).filter(
+            feature => feature.level === level.level
+        );
+        console.log(`Level ${level.level}:`, subclassFeatures);
 
         const levelHeading = document.createElement("h5");
         levelHeading.textContent = `Level ${level.level}`;
@@ -240,6 +250,21 @@ function displayProgression(levelsWithFeatures) {
 
             featureParagraph.append(featureName, `: ${feature.description}`);
             levelSection.append(featureParagraph);
+        })
+
+        subclassFeatures.forEach(feature => {
+            const subclassFeatureContainer = document.createElement("div");
+            subclassFeatureContainer.classList.add("subclass-feature");
+
+            const featureParagraph = document.createElement("p");
+
+            const featureName = document.createElement("strong");
+            featureName.textContent = feature.name;
+
+            featureParagraph.append(featureName, `: ${feature.description}`);
+            subclassFeatureContainer.append(featureParagraph);
+            levelSection.append(subclassFeatureContainer);
+            
         })
         progressionContainer.append(levelSection);
     })
