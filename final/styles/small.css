@@ -244,6 +244,15 @@ header span {
     grid-area: description;
 }
 
+/*********** SPELL CARDS ***********/
+
+.spell-card {
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
 /*********** FOOTER ***********/
 
 footer {

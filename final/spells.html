@@ -12,6 +12,8 @@
     <script src="scripts/navigation.js" defer></script>
     <script src="scripts/date.js" defer></script>
 
+    <script src="scripts/spells.js" defer></script>
+
     <meta name="description" content="Search and filter 2024 Dungeons and Dragons spells by class, level, and school. Review spell details, components, casting times, and effects.">
     <meta name="author" content="Devin Hale">
 
@@ -31,7 +33,6 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="classes.html">Classes</a></li>
                 <li class="current"><a href="spells.html" aria-current="page">Spells</a></li>
-                <li><a href="resources.html">Resources</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
             </ul>
         </nav>
@@ -43,13 +44,12 @@
         <section class="spell-search">
             <h2>Find a Spell</h2>
             <form id="spell-search-form">
-                <label for="spell-search-input">Search Spells</label>
+                <label for="spell-search-input">Spell Name</label>
                 <input 
                     type="search"
                     id="spell-search-input"
                     name="search"
                     placeholder="Enter a spell name...">
-                    <button type="submit">Search</button>
             </form>
         </section>
 
@@ -57,18 +57,35 @@
             <h2 class="visually-hidden">Spell Filters</h2>
             <details class="spell-filters">
                 <summary>Filter Spells</summary>
-                <div class="filter-container"></div>
+                <div class="filter-container">
+                    <fieldset>
+                        <legend>Spell Levels</legend>
+                        <label><input type="radio" name="spell-level" value="all" checked>All</label>
+                        <label><input type="radio" name="spell-level" value="0">Cantrip</label>
+                        <label><input type="radio" name="spell-level" value="1">1</label>
+                        <label><input type="radio" name="spell-level" value="2">2</label>
+                        <label><input type="radio" name="spell-level" value="3">3</label>
+                        <label><input type="radio" name="spell-level" value="4">4</label>
+                        <label><input type="radio" name="spell-level" value="5">5</label>
+                        <label><input type="radio" name="spell-level" value="6">6</label>
+                        <label><input type="radio" name="spell-level" value="7">7</label>
+                        <label><input type="radio" name="spell-level" value="8">8</label>
+                        <label><input type="radio" name="spell-level" value="9">9</label>
+                    </fieldset>
+                </div>
             </details>
         </section>
 
         <section class="spell-results">
             <h2>Available Spells</h2>
+            <p id="spell-result-count" aria-live="polite"></p>
             <div id="spell-container"></div>
         </section>
 
         <dialog id="spell-details-dialog">
             <div class="dialog-header">
                 <h2 id="dialog-spell-name"></h2>
+                <p id="dialog-spell-level"></p>
                 <button id="close-dialog" type="button" aria-label="Close spell details">&times;</button>
             </div>
             <div id="dialog-spell-content"></div>
@@ -80,7 +97,6 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="classes.html">Classes</a></li>
                 <li class="current"><a href="spells.html" aria-current="page">Spells</a></li>
-                <li><a href="resources.html">Resources</a></li>
                 <li><a href="favorites.html">Favorites</a></li>
             </ul>
         </nav>
