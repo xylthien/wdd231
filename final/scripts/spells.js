@@ -38,8 +38,6 @@ async function getSpells() {
         const spellPromises = spellsToLoad.map(spell =>
             getSpellDetails(spell.url));
         const spellDetailList = await Promise.all(spellPromises);
-
-        console.log(spellDetailList);
         spellList = spellDetailList;
         filterSpells();
 

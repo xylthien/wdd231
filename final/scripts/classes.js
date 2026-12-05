@@ -50,7 +50,6 @@ async function getClassDetails(classIndex) {
         }
         const data = await response.json();
         displayClassDetails(data);
-        console.log(data)
     } catch (error) {
         console.error("Error fetching class: ", error);
     }
@@ -186,7 +185,7 @@ async function getSubclassDetails(subclassUrl) {
         const data = await response.json();
         selectedSubclass = data;
         displayProgression(currentClassLevels);
-        console.log(data.features);
+        
     } catch (error) {
         console.error("Error fetching subclass: ", error);
     }
@@ -199,7 +198,7 @@ async function getClassProgression(classUrl){
             throw new Error(`Failed to fetch ${classUrl} class progression API`);
         }
         const data = await response.json();
-        console.log(data)
+        
         return data;
     } catch (error) {
         console.error("Error fetching class progression: ", error);
@@ -241,7 +240,7 @@ function displayProgression(levelsWithFeatures) {
         const subclassFeatures = (selectedSubclass?.features || []).filter(
             feature => feature.level === level.level
         );
-        console.log(`Level ${level.level}:`, subclassFeatures);
+        
 
         const levelHeading = document.createElement("h5");
         levelHeading.textContent = `Level ${level.level}`;

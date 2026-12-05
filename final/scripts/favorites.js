@@ -1,8 +1,6 @@
 const favoritesContainer = document.querySelector("#favorites-container");
 let favoriteSpells = JSON.parse(localStorage.getItem("favoriteSpells")) || [];
 
-console.log(favoriteSpells);
-
 if (favoriteSpells.length === 0) {
     favoritesContainer.textContent = "You haven't saved any spells yet. Visit the Spells page to add some to your favorites!";
     favoritesContainer.classList.add("empty-favorites");
