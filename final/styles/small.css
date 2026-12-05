@@ -124,6 +124,10 @@ header span {
     margin: 0;
 }
 
+.navigation li {
+    padding: 0 3px;
+}
+
 .navigation a {
     display: block;
     padding: 0.75rem;
@@ -134,8 +138,10 @@ header span {
 
 .navigation a:hover,
 .navigation li.current a {
-    background-color: var(--secondary-color);
+    background-color: var(--surface-color);
     color: var(--text-color);
+    border-radius: 8px;
+    text-decoration: underline;
 }
 
 .navigation li.current a {
