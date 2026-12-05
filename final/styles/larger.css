@@ -3,6 +3,10 @@
         grid-template-columns: 44px auto 1fr;
     }
 
+    header span {
+        text-align: left;
+    }
+
     .hamburger {
         display: none;
     }
@@ -15,5 +19,30 @@
     .navigation ul {
         display: flex;
         justify-content: flex-end;
+    }
+
+    #adventure-jounral button[type="submit"] {
+        width: auto;
+        padding: 0.75rem 2rem;
+    }
+
+    .quick-links .card-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    #featured-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    #class-container {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #spell-container, #favorites-container:not(.empty-favorites) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

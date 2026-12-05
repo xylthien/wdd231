@@ -80,8 +80,10 @@ header img {
 }
 
 header span {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: 'Cinzel', serif;
+    text-align: center;
 }
 
 .hamburger {
@@ -93,6 +95,7 @@ header span {
     color: var(--background-color);
     font-size: 1.5rem;
     cursor: pointer;
+    display: block;
 }
 
 .hamburger::before {
@@ -123,20 +126,19 @@ header span {
 
 .navigation a {
     display: block;
-    padding: 0.85rem 1rem;
+    padding: 0.75rem;
     text-decoration: none;
     color: var(--background-color);
     font-weight: 500;
 }
 
-.navigation a:hover {
+.navigation a:hover,
+.navigation li.current a {
     background-color: var(--secondary-color);
-    color: var(--primary-color);
+    color: var(--text-color);
 }
 
 .navigation li.current a {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
     font-weight: 700;
 }
 
@@ -147,7 +149,7 @@ header span {
     padding: 1rem;
     border: 1px solid var(--secondary-color);
     border-radius: 6px;
-    max-width: 600px;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -205,6 +207,22 @@ header span {
     color: var(--text-color);
 }
 
+#adventure-journal::before {
+    content: "* Required Field";
+    display: block;
+    text-align: right;
+    font-size: 0.85rem;
+    color: red;
+    margin-bottom: 0.5rem;
+}
+
+#adventure-journal label:has(+ input:required)::after,
+#adventure-journal label:has(+ select:required)::after {
+    content: " *";
+    color: red;
+    font-weight: bold;
+}
+
 /*********** QUICK LINK CARDS ***********/
 
 .card-container {
@@ -223,6 +241,7 @@ header span {
     gap: 0.5rem 1rem;
     padding: 1rem;
     background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
     border-radius: 8px;
     text-decoration: none;
     color: var(--text-color);
@@ -244,13 +263,302 @@ header span {
     grid-area: description;
 }
 
-/*********** SPELL CARDS ***********/
+/*********** FEATURED CONTENT ***********/
 
-.spell-card {
+#featured-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.featured-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.featured-card {
+    margin-top: 0;
+}
+
+.featured-card a {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: var(--secondary-color);
+    text-underline-offset: 3px;
+}
+
+.featured-card a:hover {
+    color: var(--secondary-color);
+}
+
+/*********** CLASS SELECTION ***********/
+
+#class-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.class-card {
+    min-height: 60px;
+    padding: 0.75rem;
     border: 1px solid var(--secondary-color);
     border-radius: 6px;
-    padding: 1rem;
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.class-card:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+.class-card:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+/*********** CLASS DETAILS ***********/
+
+.class-details {
+    margin-top: 2rem;
+}
+
+.class-heading {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.class-heading h3 {
+    font-size: 1.75rem;
+    margin-top: 0;
+}
+
+.class-headaing p {
+    line-height: 1.7;
+}
+
+/*********** CLASS OVERVIEW ***********/
+
+#class-basics-container dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+}
+
+#class-basics-container dt {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+#class-basics-container dd {
+    margin: 0;
+}
+
+#class-basics-container dd ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/*********** STARTING EQUIPMENT ***********/
+
+#starting-equipment-container ol {
+    padding: 1rem 1rem 1rem 2.5rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+}
+
+#starting-equipment-container li {
+    padding: 0.25rem 0;
+}
+
+#starting-equipment-container li::marker {
+    content: "(" counter(list-item, lower-alpha) ") ";
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/*********** STARTING EQUIPMENT ***********/
+
+#subclass-container ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+}
+
+#subclass-container button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#subclass-container button:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+#subclass-container button:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+#subclass-container button.selected {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    border-color: var(--primary-color);
+}
+
+/*********** CLASS PROGRESSION ***********/
+
+#progression-container > section {
     margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+}
+
+#progression-container h5 {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--secondary-color);
+    color: var(--primary-color);
+    font-family: "Cinzel", serif;
+    font-size: 1.1rem;
+}
+
+#progression-container p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+}
+
+#progression-container .subclass-feature {
+    margin-top: 0.75rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--secondary-color);
+}
+
+#progression-container .subclass-feature p::before {
+    content: "Subclass Feature";
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/*********** SPELL CARDS ***********/
+
+#spell-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.spell-card {
+    position: relative;
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.spell-card h3 {
+    margin: 0 2.5rem 0.75rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.spell-card p {
+    margin: 0.35rem 0;
+}
+
+.spell-card button {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 50%;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/*********** FAVORITE SPELL CARDS ***********/
+
+#favorites-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.favorite-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.favorite-card h3 {
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.favorite-card p {
+    margin: 0.35 0;
+}
+
+.favorite-card button {
+    min-height: 44px;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.favorite-card button:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/*********** EMPTY FAVORITES ***********/
+
+.empty-favorites {
+    padding: 1.25rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    text-align: center;
 }
 
 /*********** FOOTER ***********/
@@ -269,21 +577,29 @@ footer {
     gap: 0.75rem 1.5rem;
     list-style: none;
     margin-bottom: 1.25rem;
+    padding: 0;
 }
 
-.footer-navigation a {
+.footer-navigation li.current a {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.footer-navigation a,
+footer p a {
     color: var(--background-color);
     text-decoration: none;
     font-weight: 500;
 }
 
-.footer-navigation a:hover {
-    color: var(--secondary-color);
+.footer-navigation a:hover,
+footer p a:hover {
+    color: var(--background-color);
     text-decoration: underline;
 }
 
 footer p {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
 }
 
 footer .attribution {

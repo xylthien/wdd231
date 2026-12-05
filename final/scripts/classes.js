@@ -165,6 +165,11 @@ function createSubclassList(classData) {
         subclassList.append(subclassItem);
 
         button.addEventListener("click", () => {
+            subclassContainer.querySelectorAll("button").forEach(button => {
+                button.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
             getSubclassDetails(subclass.url);
         })
     })

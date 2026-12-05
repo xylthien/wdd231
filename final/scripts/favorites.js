@@ -4,11 +4,12 @@ let favoriteSpells = JSON.parse(localStorage.getItem("favoriteSpells")) || [];
 console.log(favoriteSpells);
 
 if (favoriteSpells.length === 0) {
-    favoritesContainer.textContent = "You haven't saved any spells yet. Visit the Spells page to add some to your favorites!"
+    favoritesContainer.textContent = "You haven't saved any spells yet. Visit the Spells page to add some to your favorites!";
+    favoritesContainer.classList.add("empty-favorites");
 } else {
     favoriteSpells.forEach(spell => {
         const card = document.createElement("article");
-        card.classList.add("spell-card");
+        card.classList.add("favorite-card");
 
         const spellName = document.createElement("h3");
         spellName.textContent = spell.name;
@@ -39,7 +40,8 @@ if (favoriteSpells.length === 0) {
             localStorage.setItem("favoriteSpells", JSON.stringify(favoriteSpells));
             card.remove()
             if (favoriteSpells.length === 0) {
-                favoritesContainer.textContent = "You haven't saved any spells yet. Visit the Spells page to add some to your favorites!"
+                favoritesContainer.textContent = "You haven't saved any spells yet. Visit the Spells page to add some to your favorites!";
+                favoritesContainer.classList.add("empty-favorites");
             }
         })
 
