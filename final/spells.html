@@ -47,40 +47,75 @@
         <h1>Spell Compendium</h1>
         <p>Explore the spells of the 2024 Dungeons and Dragons ruleset. Search for spells, filter by level, and discover the magic available to your characters.</p>
 
-        <section class="spell-search">
-            <h2>Find a Spell</h2>
-            <form id="spell-search-form">
-                <label for="spell-search-input">Spell Name</label>
-                <input 
-                    type="search"
-                    id="spell-search-input"
-                    name="search"
-                    placeholder="Enter a spell name...">
-            </form>
-        </section>
-
-        <section class="spell-filter-section">
-            <h2 class="visually-hidden">Spell Filters</h2>
-            <details class="spell-filters">
-                <summary>Filter Spells</summary>
-                <div class="filter-container">
-                    <fieldset>
-                        <legend>Spell Levels</legend>
-                        <label><input type="radio" name="spell-level" value="all" checked>All</label>
-                        <label><input type="radio" name="spell-level" value="0">Cantrip</label>
-                        <label><input type="radio" name="spell-level" value="1">1</label>
-                        <label><input type="radio" name="spell-level" value="2">2</label>
-                        <label><input type="radio" name="spell-level" value="3">3</label>
-                        <label><input type="radio" name="spell-level" value="4">4</label>
-                        <label><input type="radio" name="spell-level" value="5">5</label>
-                        <label><input type="radio" name="spell-level" value="6">6</label>
-                        <label><input type="radio" name="spell-level" value="7">7</label>
-                        <label><input type="radio" name="spell-level" value="8">8</label>
-                        <label><input type="radio" name="spell-level" value="9">9</label>
-                    </fieldset>
-                </div>
-            </details>
-        </section>
+        <div class="spell-controls">
+            <section class="spell-search">
+                <h2>Find a Spell</h2>
+                <form id="spell-search-form">
+                    <label for="spell-search-input">Spell Name</label>
+                    <input
+                        type="search"
+                        id="spell-search-input"
+                        name="search"
+                        placeholder="Enter a spell name...">
+                </form>
+            </section>
+            <section class="spell-filter-section">
+                <h2 class="visually-hidden">Spell Filters</h2>
+                <details class="spell-filters">
+                    <summary>Filter Spells</summary>
+                    
+                        <fieldset>
+                            <legend>Spell Levels</legend>
+                            <div class="spell-level-options">
+                                <label>
+                                    <input type="radio" name="spell-level" value="all" checked>
+                                    <span>All</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="0">
+                                    <span>Cantrip</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="1">
+                                    <span>1</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="2">
+                                    <span>2</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="3">
+                                    <span>3</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="4">
+                                    <span>4</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="5">
+                                    <span>5</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="6">
+                                    <span>6</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="7">
+                                    <span>7</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="8">
+                                    <span>8</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="spell-level" value="9">
+                                    <span>9</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                </details>
+            </section>
+        </div>
 
         <section class="spell-results">
             <h2>Available Spells</h2>

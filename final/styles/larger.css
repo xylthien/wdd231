@@ -45,4 +45,13 @@
     #spell-container, #favorites-container:not(.empty-favorites) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .spell-filter-section {
+        margin-top: 0;
+    }
+
+    .spell-filters {
+        border-top: none;
+        padding-top: 0;
+    }
 }

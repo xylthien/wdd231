@@ -467,6 +467,104 @@ header span {
     font-weight: 700;
 }
 
+/*********** SPELL SEARCH AND FILTERS ***********/
+
+.spell-controls {
+    padding: 1.25rem;
+    margin: 1.5rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+}
+
+.spell-search h2 {
+    margin: 0 0 1rem;
+}
+
+#spell-search-form label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+#spell-search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+#spell-search-input:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.spell-filters fieldset {
+    padding: 1rem;
+    padding-bottom: 1.5rem;
+}
+
+.spell-filters legend {
+    padding: 0 0.5rem;
+    color: var(--primary-color);
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+}
+
+.spell-level-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.spell-level-options label {
+    position: relative;
+    cursor: pointer;
+}
+
+.spell-level-options input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.spell-level-options span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.spell-level-options label:hover span {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+.spell-level-options input:checked + span {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    border-color: var(--primary-color);
+}
+
+.spell-level-options input:focus-visible + span {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
 /*********** SPELL CARDS ***********/
 
 #spell-container {
@@ -505,6 +603,69 @@ header span {
     color: var(--primary-color);
     font-size: 1.4rem;
     cursor: pointer;
+}
+
+/*********** SPELL DETAILS DIALOG ***********/
+
+#spell-details-dialog {
+    width: min(90%, 600px);
+    max-height: 85vh;
+    margin: auto;
+    padding: 1.5rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.dialog-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 
+        "name close"
+        "level close";
+    align-items: start;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.dialog-header h2 {
+    grid-area: name;
+    margin: 0;
+}
+
+.dialog-header p {
+    grid-area: level;
+    margin: 0;
+}
+
+#close-dialog {
+    grid-area: close;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#dialog-spell-content {
+    margin-top: 1rem;
+    line-height: 1.7;
+}
+
+#dialog-spell-content p {
+    margin: 0.4rem 0;
+}
+
+#dialog-spell-content p:nth-of-type(5) {
+    margin-top: 1.5rem;
+}
+
+#dialog-spell-content .higher-level {
+    font-weight: 700;
 }
 
 /*********** FAVORITE SPELL CARDS ***********/
