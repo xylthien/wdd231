@@ -271,18 +271,18 @@ header span {
     gap: 1rem;
 }
 
-.featured-card {
+#featured-container article {
     background-color: var(--surface-color);
     border: 1px solid var(--secondary-color);
     border-radius: 8px;
     padding: 1.25rem;
 }
 
-.featured-card {
+#featured-container article {
     margin-top: 0;
 }
 
-.featured-card a {
+#featured-container article a {
     display: inline-block;
     color: var(--primary-color);
     font-weight: bold;
@@ -291,7 +291,7 @@ header span {
     text-underline-offset: 3px;
 }
 
-.featured-card a:hover {
+#featured-container article a:hover {
     color: var(--secondary-color);
 }
 
