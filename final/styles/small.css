@@ -218,14 +218,14 @@ header span {
     display: block;
     text-align: right;
     font-size: 0.85rem;
-    color: red;
+    color: var(--text-color);
     margin-bottom: 0.5rem;
 }
 
 #adventure-journal label:has(+ input:required)::after,
 #adventure-journal label:has(+ select:required)::after {
     content: " *";
-    color: red;
+    color: var(--text-color);
     font-weight: bold;
 }
 
@@ -295,7 +295,7 @@ header span {
 }
 
 #featured-container article a:hover {
-    color: var(--secondary-color);
+    color: var(--primary-color);
 }
 
 /*********** CLASS SELECTION ***********/
@@ -345,7 +345,7 @@ header span {
     margin-top: 0;
 }
 
-.class-headaing p {
+.class-heading p {
     line-height: 1.7;
 }
 
